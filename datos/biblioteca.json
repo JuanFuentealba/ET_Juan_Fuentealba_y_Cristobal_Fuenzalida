@@ -1,0 +1,100 @@
+{
+  "categorias": [
+    {
+      "idCategoria": 1,
+      "nombre": "Narrativa",
+      "descripcion": "Novelas, cuentos y obras de ficción."
+    },
+    {
+      "idCategoria": 2,
+      "nombre": "Ciencia y tecnología",
+      "descripcion": "Divulgación científica, atlas y obras técnicas."
+    },
+    {
+      "idCategoria": 3,
+      "nombre": "Historia y sociedad",
+      "descripcion": "Crónicas, estudios históricos y obras sobre la sociedad."
+    }
+  ],
+  "librosGenerales": [
+    {
+      "numeroPaginas": 320,
+      "genero": "Novela",
+      "codigo": "LG-0001",
+      "titulo": "Los faroles de Alba Norte",
+      "autor": "Marta Quiroga Lemus",
+      "anioPublicacion": 2015,
+      "precio": 12990.0,
+      "estado": "Disponible",
+      "idCategoria": 1
+    },
+    {
+      "numeroPaginas": 410,
+      "genero": "Historia",
+      "codigo": "LG-0002",
+      "titulo": "Crónicas del valle seco",
+      "autor": "Iván Barrientos Soto",
+      "anioPublicacion": 2009,
+      "precio": 9990.0,
+      "estado": "Disponible",
+      "idCategoria": 3
+    },
+    {
+      "numeroPaginas": 280,
+      "genero": "Ciencia",
+      "codigo": "LG-0003",
+      "titulo": "El ritmo de los átomos",
+      "autor": "Camila Fuentealba Rojas",
+      "anioPublicacion": 2018,
+      "precio": 14990.0,
+      "estado": "Prestado",
+      "idCategoria": 2
+    },
+    {
+      "numeroPaginas": 150,
+      "genero": "Literatura",
+      "codigo": "LG-0004",
+      "titulo": "Versos de la costa gris",
+      "autor": "Tomás Valdebenito Paz",
+      "anioPublicacion": 2002,
+      "precio": 8990.0,
+      "estado": "En revisión",
+      "idCategoria": 1
+    }
+  ],
+  "librosReferencia": [
+    {
+      "numeroPaginas": 900,
+      "areaConocimiento": "Ciencias",
+      "codigo": "LR-0001",
+      "titulo": "Atlas ilustrado de ecosistemas",
+      "autor": "Colectivo Editorial Aurora Sur",
+      "anioPublicacion": 2020,
+      "precio": 45990.0,
+      "estado": "Disponible",
+      "idCategoria": 2
+    },
+    {
+      "numeroPaginas": 1200,
+      "areaConocimiento": "Tecnología",
+      "codigo": "LR-0002",
+      "titulo": "Diccionario de términos informáticos",
+      "autor": "Rodrigo Sepúlveda Mena",
+      "anioPublicacion": 2021,
+      "precio": 32990.0,
+      "estado": "Disponible",
+      "idCategoria": 2
+    },
+    {
+      "numeroPaginas": 1800,
+      "areaConocimiento": "Historia",
+      "codigo": "LR-0003",
+      "titulo": "Enciclopedia de la historia regional",
+      "autor": "Patricia Olivares Cid",
+      "anioPublicacion": 2012,
+      "precio": 54990.0,
+      "estado": "Disponible",
+      "idCategoria": 3
+    }
+  ]
+}

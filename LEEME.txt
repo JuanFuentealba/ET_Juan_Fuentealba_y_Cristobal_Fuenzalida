@@ -1,0 +1,67 @@
+SISTEMA DE GESTIÓN DE LIBROS - BIBLIOTECA CENTRAL
+==================================================
+Proyecto Maven (Java 21, JavaFX con FXML, Gson), con la misma estructura del
+proyecto base FitPower: Launcher + App, modelo, vistas FXML y controladores.
+
+CÓMO ABRIRLO EN INTELLIJ IDEA
+-----------------------------
+1. Descomprime el zip y usa File > Open... sobre la carpeta Sistema_Gestion_Libros.
+2. Abre el proyecto como proyecto Maven y espera a que descargue las dependencias
+   (o usa clic derecho en pom.xml > Maven > Reload Project).
+3. Verifica que el JDK sea 21 (File > Project Structure > Project).
+4. Ejecuta la clase cl.duoc.biblioteca.Launcher.
+
+DATOS
+-----
+Los datos se guardan en datos/biblioteca.json (se crea solo, dentro de la carpeta del
+proyecto). Si el archivo no existe, la aplicación parte con categorías y libros
+ficticios de ejemplo. Para volver a los datos iniciales, borra esa carpeta.
+
+ESTRUCTURA
+----------
+cl.duoc.biblioteca
+    Launcher, App                    Arranque de la aplicación JavaFX
+cl.duoc.biblioteca.model
+    Libro (abstracta)                C1: datos comunes, estados, código inmutable
+    LibroGeneral, LibroReferencia    C1/C2/C3: subtipos, valor de reposición, ficha
+    Catalogable (interfaz)           C3: generarFicha()
+    Categoria                        C4: relación 1:N con los libros
+    Estado                           C6: estados y transiciones permitidas
+cl.duoc.biblioteca.exception
+    BibliotecaException              Errores de reglas de negocio con mensajes descriptivos
+cl.duoc.biblioteca.service
+    BibliotecaService                C5, C7, R2, R3: códigos únicos, capacidades, estados
+cl.duoc.biblioteca.repository
+    RepositorioJson                  Guardado y lectura en JSON con Gson
+cl.duoc.biblioteca.controller
+    LibrosController                 Pestaña Libros
+    CategoriasController             Pestaña Categorías
+cl.duoc.biblioteca.util
+    Formato, Mensajes                Formato de pesos y mensajes verde/rojo
+resources/cl/duoc/biblioteca/view
+    main-view.fxml                   Ventana con las dos pestañas
+    libros-view.fxml                 Formulario, filtros, tabla y acciones de libros
+    categorias-view.fxml             Formulario y tabla de categorías
+
+REGLAS IMPLEMENTADAS
+--------------------
+C1  Libro abstracto con LibroGeneral (género) y LibroReferencia (área de conocimiento).
+C2  calcularValorReposicion(): general = precio + 10%; referencia = precio + 30%.
+C3  Interfaz Catalogable con generarFicha(), implementada por ambos subtipos.
+C4  Categoria con muchos libros; cada libro pertenece a una sola categoría.
+C5  Código LG-0001 / LR-0001, único e inmutable (no existe setter; el formulario lo bloquea).
+C6  Estados Disponible, Prestado, En revisión y Retirado, con las transiciones indicadas.
+    Retirado es definitivo.
+C7  Validaciones de campos obligatorios, formato de código, año (1450 hasta el año actual),
+    precio > 0, páginas entre 1 y 2000, listas cerradas, préstamo solo si está Disponible
+    y transiciones de estado permitidas. Los errores se informan con mensajes descriptivos.
+C8  Datos exclusivamente ficticios.
+R2  Máximo 30 libros por categoría, en cualquier estado.
+R3  Máximo 20 libros generales y 10 de referencia por categoría, sin contar los Retirados.
+    La capacidad se comprueba antes de registrar un libro (y al cambiarlo de categoría).
+
+REGLAS ADICIONALES DE LA APLICACIÓN
+-----------------------------------
+- No se puede eliminar un libro que está Prestado.
+- No se puede eliminar una categoría que tiene libros asociados.
+- Los nombres de categoría no se pueden repetir.
