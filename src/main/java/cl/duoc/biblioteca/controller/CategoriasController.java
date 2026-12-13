@@ -18,11 +18,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-/**
- * Controlador de la pestaña de categorías (libros-view se encarga de los libros).
- */
 public class CategoriasController {
-
     @FXML private TextField txtNombre;
     @FXML private TextArea txtDescripcion;
     @FXML private Button btnAgregar;
@@ -75,7 +71,6 @@ public class CategoriasController {
             }
         });
 
-        // Los conteos cambian cuando se registran, eliminan o retiran libros en la otra pestaña.
         service.versionProperty().addListener((obs, anterior, nueva) -> tblCategorias.refresh());
     }
 

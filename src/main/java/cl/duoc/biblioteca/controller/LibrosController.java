@@ -28,17 +28,11 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-/**
- * Controlador de la pestaña de libros: registro, consulta, modificación,
- * eliminación, cambios de estado y ficha de cada libro.
- */
 public class LibrosController {
-
     private static final String TIPO_GENERAL = "Libro General";
     private static final String TIPO_REFERENCIA = "Libro de Referencia";
     private static final String FILTRO_TODOS = "Todos";
 
-    /** Acción sobre un libro que puede fallar por una regla de negocio. */
     private interface Accion {
         void ejecutar(Libro libro) throws BibliotecaException;
     }
@@ -83,7 +77,6 @@ public class LibrosController {
     private final BibliotecaService service = BibliotecaService.getInstance();
     private FilteredList<Libro> filtrados;
 
-    /** Evita reaccionar al combo "Tipo" mientras se carga un libro seleccionado en el formulario. */
     private boolean cargandoFormulario;
 
     @FXML
@@ -102,12 +95,9 @@ public class LibrosController {
         configurarFiltro();
         configurarBotones();
 
-        // Se refrescan los datos de la tabla tras cada cambio guardado (estado, categoría, nombres...).
         service.versionProperty().addListener((obs, anterior, nueva) -> tblLibros.refresh());
         limpiarCampos();
     }
-
-    // ------------------------------------------------------------ configuración
 
     private void configurarTabla() {
         colCodigo.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getCodigo()));
@@ -170,8 +160,6 @@ public class LibrosController {
     private void configurarBotones() {
         ReadOnlyObjectProperty<Libro> seleccion = tblLibros.getSelectionModel().selectedItemProperty();
 
-        // Con un libro seleccionado el formulario está en modo "modificar": no se registra uno nuevo
-        // ni se cambian el tipo y el código (el código es inmutable).
         btnRegistrar.disableProperty().bind(seleccion.isNotNull());
         cmbTipo.disableProperty().bind(seleccion.isNotNull());
         txtCodigo.disableProperty().bind(seleccion.isNotNull());
@@ -205,8 +193,6 @@ public class LibrosController {
                         || libro.getTitulo().toLowerCase().contains(texto)
                         || libro.getAutor().toLowerCase().contains(texto)));
     }
-
-    // ---------------------------------------------------------------- acciones
 
     @FXML
     private void onRegistrar() {
@@ -320,8 +306,6 @@ public class LibrosController {
         }
     }
 
-    // -------------------------------------------------------------- formulario
-
     private void alCambiarTipo(String tipo) {
         boolean general = TIPO_GENERAL.equals(tipo);
         lblClasificacion.setText(tipo == null ? "Género / Área:" : general ? "Género:" : "Área de conocimiento:");
@@ -331,7 +315,6 @@ public class LibrosController {
         cmbClasificacion.setItems(opcionesClasificacion(tipo));
         cmbClasificacion.setValue(null);
         if (tipo != null) {
-            // Se propone el siguiente código libre; el usuario puede cambiarlo antes de registrar.
             txtCodigo.setText(service.siguienteCodigo(general ? LibroGeneral.PREFIJO : LibroReferencia.PREFIJO));
         }
     }
@@ -378,9 +361,6 @@ public class LibrosController {
         txtPaginas.clear();
     }
 
-    /**
-     * Revisa que ningún campo obligatorio esté vacío, en el orden del formulario (C7).
-     */
     private void exigirCamposObligatorios(boolean incluirCodigo) {
         String tipo = cmbTipo.getValue();
         if (tipo == null) {
@@ -409,10 +389,6 @@ public class LibrosController {
         }
     }
 
-    /**
-     * Crea un libro con los datos del formulario. El constructor del modelo valida
-     * cada dato (año, precio, páginas, listas cerradas, formato del código).
-     */
     private Libro construirLibro(String codigo) {
         int anio = leerEntero(txtAnio, "El año de publicación");
         double precio = leerDecimal(txtPrecio, "El precio");
@@ -444,7 +420,6 @@ public class LibrosController {
     }
 
     private double leerDecimal(TextField campo, String etiqueta) {
-        // Acepta "12990", "$12.990" o "12990,50": se quitan el símbolo y los puntos de miles.
         String texto = campo.getText().trim().replace("$", "").replace(" ", "")
                 .replace(".", "").replace(",", ".");
         try {
